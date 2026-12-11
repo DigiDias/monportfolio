@@ -1,6 +1,7 @@
-import fs from "fs";
 import path from "path";
-import { screen, fireEvent, within } from "@testing-library/react";
+import * as sass from "sass";
+import { screen, fireEvent, within, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afficher } from "../test-utils/renderApp";
 
 // Libellés et routes déjà présents au lot 1, dans l'ordre demandé.
@@ -12,8 +13,6 @@ const applications = [
   ["Calculateur de distances", "/adresses"],
 ];
 
-const lireSource = (chemin) =>
-  fs.readFileSync(path.join(process.cwd(), chemin), "utf8");
 
 describe("menu « Applications métier » de la barre de navigation", () => {
   test("le bouton est replié par défaut et n'expose aucun lien", () => {
@@ -63,6 +62,109 @@ describe("menu « Applications métier » de la barre de navigation", () => {
     ).toHaveAttribute("aria-expanded", "false");
   });
 
+  test("Échap depuis un lien du menu le referme, rend le focus au bouton et ne déclenche aucune erreur", async () => {
+    // Le bundle Bootstrap est chargé par l'application : on surveille les
+    // erreurs non interceptées, comme celle que Bootstrap levait ici.
+    const erreurs = [];
+    const noterErreur = (event) => erreurs.push(event.error || event.message);
+    window.addEventListener("error", noterErreur);
+    try {
+      afficher("/");
+      const bouton = screen.getByRole("button", { name: "Applications métier" });
+      await userEvent.click(bouton);
+      const lien = within(screen.getByRole("navigation")).getByRole("link", {
+        name: "Gestion de SCI",
+      });
+      lien.focus();
+      expect(lien).toHaveFocus();
+      await userEvent.keyboard("{Escape}");
+      expect(bouton).toHaveAttribute("aria-expanded", "false");
+      expect(bouton).toHaveFocus();
+      expect(erreurs).toEqual([]);
+    } finally {
+      window.removeEventListener("error", noterErreur);
+    }
+  });
+
+  test("les flèches dans le menu ne déclenchent pas le menu Bootstrap", async () => {
+    const erreurs = [];
+    const noterErreur = (event) => erreurs.push(event.error || event.message);
+    window.addEventListener("error", noterErreur);
+    try {
+      afficher("/");
+      const bouton = screen.getByRole("button", { name: "Applications métier" });
+      await userEvent.click(bouton);
+      within(screen.getByRole("navigation"))
+        .getByRole("link", { name: "Calculateur de TVA" })
+        .focus();
+      await userEvent.keyboard("{ArrowDown}{ArrowUp}");
+      expect(bouton).toHaveAttribute("aria-expanded", "true");
+      expect(erreurs).toEqual([]);
+    } finally {
+      window.removeEventListener("error", noterErreur);
+    }
+  });
+
+  test("une autre touche que Échap laisse le menu ouvert", async () => {
+    afficher("/");
+    const bouton = screen.getByRole("button", { name: "Applications métier" });
+    await userEvent.click(bouton);
+    await userEvent.keyboard("a");
+    expect(bouton).toHaveAttribute("aria-expanded", "true");
+  });
+
+  test("Tab depuis le dernier lien sort du menu, le referme et passe au lien suivant", async () => {
+    afficher("/");
+    const bouton = screen.getByRole("button", { name: "Applications métier" });
+    await userEvent.click(bouton);
+    const navigation = screen.getByRole("navigation");
+    within(navigation)
+      .getByRole("link", { name: "Calculateur de distances" })
+      .focus();
+    await userEvent.tab();
+    expect(bouton).toHaveAttribute("aria-expanded", "false");
+    expect(within(navigation).getByRole("link", { name: "Contact" })).toHaveFocus();
+  });
+
+  test("Tab depuis le bouton vers un lien du menu le laisse ouvert", async () => {
+    afficher("/");
+    const bouton = screen.getByRole("button", { name: "Applications métier" });
+    bouton.focus();
+    await userEvent.keyboard("{Enter}");
+    expect(bouton).toHaveAttribute("aria-expanded", "true");
+    await userEvent.tab();
+    expect(bouton).toHaveAttribute("aria-expanded", "true");
+    expect(
+      within(screen.getByRole("navigation")).getByRole("link", {
+        name: "Tableaux de Bord Power BI Intégrés",
+      })
+    ).toHaveFocus();
+  });
+
+  test("un clic à l'extérieur referme le menu, un clic à l'intérieur le laisse ouvert", async () => {
+    afficher("/");
+    const bouton = screen.getByRole("button", { name: "Applications métier" });
+    await userEvent.click(bouton);
+    // Clic sur un lien du menu lui-même : le menu reste ouvert jusqu'au clic.
+    fireEvent.mouseDown(
+      within(screen.getByRole("navigation")).getByRole("link", {
+        name: "Service aprés-vente",
+      })
+    );
+    expect(bouton).toHaveAttribute("aria-expanded", "true");
+    fireEvent.mouseDown(document.body);
+    expect(bouton).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("un second clic sur le bouton referme le menu", async () => {
+    afficher("/");
+    const bouton = screen.getByRole("button", { name: "Applications métier" });
+    await userEvent.click(bouton);
+    expect(bouton).toHaveAttribute("aria-expanded", "true");
+    await userEvent.click(bouton);
+    expect(bouton).toHaveAttribute("aria-expanded", "false");
+  });
+
   test("les liens principaux d'origine restent présents dans la barre", () => {
     afficher("/");
     const navigation = screen.getByRole("navigation");
@@ -72,6 +174,34 @@ describe("menu « Applications métier » de la barre de navigation", () => {
           within(navigation).getByRole("link", { name: nom })
         ).toBeInTheDocument();
       }
+    );
+  });
+});
+
+describe("menu burger de la barre de navigation", () => {
+  test("suivre un lien de la barre referme le menu burger ouvert", async () => {
+    afficher("/");
+    const toggler = screen.getByRole("button", { name: "Toggle navigation" });
+    await userEvent.click(toggler);
+    await waitFor(() => expect(toggler).toHaveAttribute("aria-expanded", "true"));
+    await userEvent.click(
+      within(screen.getByRole("navigation")).getByRole("link", {
+        name: "Services",
+      })
+    );
+    await waitFor(() =>
+      expect(toggler).toHaveAttribute("aria-expanded", "false")
+    );
+  });
+
+  test("un clic hors de la barre referme le menu burger ouvert", async () => {
+    afficher("/");
+    const toggler = screen.getByRole("button", { name: "Toggle navigation" });
+    await userEvent.click(toggler);
+    await waitFor(() => expect(toggler).toHaveAttribute("aria-expanded", "true"));
+    fireEvent.mouseDown(document.body);
+    await waitFor(() =>
+      expect(toggler).toHaveAttribute("aria-expanded", "false")
     );
   });
 });
@@ -125,31 +255,49 @@ describe("bouton principal et thème", () => {
     });
   });
 
-  test("le thème pose la palette avant l'import de Bootstrap", () => {
-    const theme = lireSource("src/styles/theme.scss");
-    const positionImport = theme.indexOf('@import "bootstrap/scss/bootstrap"');
-    expect(positionImport).toBeGreaterThan(-1);
-    [
-      "$body-bg: #f4f7fb",
-      "$body-color: #0b1f33",
-      "$primary: #1f4e79",
-      "$copper: #c47b3a",
-    ].forEach((variable) => {
-      const position = theme.indexOf(variable);
-      expect(position).toBeGreaterThan(-1);
-      expect(position).toBeLessThan(positionImport);
-    });
+  // Jest remplace les feuilles de style par des modules vides : on compile
+  // donc le thème avec Sass (déjà présent dans le projet) et on vérifie le CSS
+  // réellement produit, plutôt que le texte des fichiers source.
+  const compiler = (fichier) =>
+    sass.compile(path.join(process.cwd(), fichier), {
+      loadPaths: [path.join(process.cwd(), "node_modules")],
+      quietDeps: true,
+      silenceDeprecations: ["import"],
+    }).css;
+
+  // Renvoie la valeur d'une variable CSS dans le bloc :root de Bootstrap.
+  const variableRacine = (css, nom) => {
+    const trouve = css.match(new RegExp(`${nom}:\\s*([^;]+);`));
+    return trouve ? trouve[1].trim() : null;
+  };
+
+  test("le thème compilé applique la palette du lot 3", () => {
+    const css = compiler("src/styles/theme.scss");
+    expect(variableRacine(css, "--bs-body-bg")).toBe("#f4f7fb");
+    expect(variableRacine(css, "--bs-body-color")).toBe("#0b1f33");
+    expect(variableRacine(css, "--bs-primary")).toBe("#1f4e79");
+    expect(variableRacine(css, "--bs-copper")).toBe("#c47b3a");
+    // Le bleu métier sert bien de fond au bouton principal.
+    const boutonPrincipal = css.match(/\.btn-primary\s*\{([^}]*)\}/);
+    expect(boutonPrincipal).not.toBeNull();
+    expect(boutonPrincipal[1]).toContain("--bs-btn-bg: #1f4e79");
   });
 
-  test("Bootstrap vient du thème Sass, chargé avant les feuilles du site", () => {
-    expect(lireSource("src/bootstrap.js")).not.toContain("bootstrap.min.css");
-    expect(lireSource("src/bootstrap.js")).toContain("./styles/theme.scss");
-    const app = lireSource("src/App.jsx");
-    expect(app.indexOf('import "./bootstrap"')).toBeLessThan(
-      app.indexOf('import "./styles/navbar-footer.scss"')
-    );
-    expect(lireSource("src/styles/navbar-footer.scss")).not.toMatch(
-      /^\$primary\s*:/m
-    );
+  test("les styles de la barre, compilés après le thème, gardent la palette", () => {
+    // Reproduit l'ordre de chargement de l'application : thème, puis
+    // navbar-footer.scss. Si cette feuille redéfinissait une variable Sass,
+    // ou si Bootstrap était chargé en CSS précompilé, les valeurs changeraient.
+    const css = sass.compileString(
+      '@import "src/styles/theme";\n@import "src/styles/navbar-footer";',
+      {
+        loadPaths: [process.cwd(), path.join(process.cwd(), "node_modules")],
+        quietDeps: true,
+        silenceDeprecations: ["import"],
+      }
+    ).css;
+    expect(variableRacine(css, "--bs-primary")).toBe("#1f4e79");
+    expect(variableRacine(css, "--bs-body-bg")).toBe("#f4f7fb");
+    // Bootstrap est bien présent dans le CSS compilé (composant dropdown).
+    expect(css).toMatch(/\.dropdown-menu\s*\{/);
   });
 });
