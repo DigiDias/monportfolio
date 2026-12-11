@@ -11,20 +11,22 @@ const Services = () => {
 
           <hr></hr>
         </div>
-        <div className="Contener-Card row d-flex justify-content-evenly mb-4 gap-4">
-          {services.map((service) => (
-            <div
-              key={service.titre}
-              className="card col-md-4 col-sm-4 col-12 mb-3"
-              style={{ width: "18rem" }}
-            >
-              <div className="card-body d-flex  flex-column align-items-center ">
-                <i className={service.icone}></i>
-                <h5 className="card-title ">{service.titre}</h5>
-                <p className="card-text text-center">{service.texte}</p>
+        <div className="container">
+          <div className="Contener-Card row d-flex justify-content-evenly mb-4 gap-4">
+            {services.map((service) => (
+              <div
+                key={service.titre}
+                className="card col-md-4 col-sm-4 col-12 mb-3"
+                style={{ width: "18rem" }}
+              >
+                <div className="card-body d-flex  flex-column align-items-center ">
+                  <i className={service.icone}></i>
+                  <h5 className="card-title ">{service.titre}</h5>
+                  <p className="card-text text-center">{service.texte}</p>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </main>

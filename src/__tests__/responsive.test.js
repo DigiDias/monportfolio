@@ -78,6 +78,17 @@ describe("responsive", () => {
     ).toBeGreaterThan(0);
   });
 
+  test("la grille des cartes est dans un container Bootstrap", () => {
+    // La gouttière négative de .row déborde de 12 px si elle n'est pas
+    // compensée par le padding d'un .container.
+    for (const fichier of ["src/Pages/Services.jsx", "src/Pages/Portfolio.jsx"]) {
+      const source = fs.readFileSync(path.join(process.cwd(), fichier), "utf8");
+      expect(source).toMatch(
+        /className="container">\s*<div className="Contener-Card row/
+      );
+    }
+  });
+
   test("le socle actuel impose encore min-width 300px, cause de débordement sous 375 px", () => {
     const css = fs.readFileSync(path.join(process.cwd(), "src/App.css"), "utf8");
     expect(css).toMatch(/min-width:\s*300px/);
