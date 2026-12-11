@@ -51,3 +51,16 @@ Nouvelles captures `lot2-*.png`, mêmes largeurs et même hauteur (1600 px), com
 | Accueil 768 et 1440 | Même mise en page. Seul écart mesuré : une frange d'environ 15 × 9 px tout en bas du cadre (bord de la photo), moins de 90 pixels dont l'écart de couleur dépasse 5 niveaux. Aucun déplacement de texte, de menu ou de colonne. |
 
 Les écarts d'un ou deux niveaux ailleurs sur l'accueil 1440 px restent sous le seuil visible d'une différence de mise en page. Le lot 2 ne change pas l'écran.
+
+## Vérification du lot 3 (thème et navigation)
+
+Build de production servi en local (base `852890d` et branche du lot 3), Chrome headless, facteur d'échelle 1, 11 routes aux trois largeurs (375, 768, 1440 px), plus le bouton « En savoir plus » ouvert et le menu « Applications métier » ouvert (burger déplié à 375 et 768 px, barre à 1440 px).
+
+| Constat | Résultat |
+| --- | --- |
+| Hauteur des pages | +33 px partout : le sous-titre « Applications métier » ajoute une ligne au pied de page. |
+| Palette | Fond `#F4F7FB`, texte `#0B1F33`, liens, barres et boutons en `#1F4E79`. |
+| Bouton principal | Bleu métier à la place du rouge. |
+| Menu « Applications métier » | À 375 et 768 px il s'affiche dans le menu replié, en pleine largeur ; à 1440 px il s'ouvre sous la barre. Pas de débordement horizontal. |
+| Accessibilité (axe-core, WCAG 2.2 AA + bonnes pratiques) | Mêmes violations qu'avant sur les 33 vues (11 routes × 3 largeurs), aucune nouvelle, menu ouvert compris. |
+| Icônes Bootstrap | Toujours grises (`rgb(128, 128, 128)`) à cause de `i { color: gray }`, comme avant. Ratio 3,3:1 sur le pied de page sombre. |
