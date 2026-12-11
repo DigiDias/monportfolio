@@ -36,9 +36,30 @@ const MenuApplicationsMetier = ({ onNavigate }) => {
         }
       }
     };
+    // Le bundle JS de Bootstrap écoute keydown sur document en phase de
+    // capture, pour les éléments .dropdown-menu. Comme ce menu n'est pas un
+    // menu Bootstrap (aucun data-bs-toggle="dropdown"), Bootstrap ne trouve
+    // pas de bouton associé et lève une TypeError (lecture de parentNode).
+    // On intercepte donc ces touches sur window, avant document, et on coupe
+    // leur propagation : Échap est traité ici, les flèches sont ignorées.
+    const intercepterTouchesBootstrap = (event) => {
+      const dansLeMenu =
+        conteneurRef.current && conteneurRef.current.contains(event.target);
+      if (!dansLeMenu) {
+        return;
+      }
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        fermerAvecEchap(event);
+      } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.stopPropagation();
+      }
+    };
+    window.addEventListener("keydown", intercepterTouchesBootstrap, true);
     document.addEventListener("mousedown", fermerSiClicExterieur);
     document.addEventListener("keydown", fermerAvecEchap);
     return () => {
+      window.removeEventListener("keydown", intercepterTouchesBootstrap, true);
       document.removeEventListener("mousedown", fermerSiClicExterieur);
       document.removeEventListener("keydown", fermerAvecEchap);
     };
