@@ -13,6 +13,12 @@ Mission globale qui s'applique à tout agent intervenant sur ce dépôt.
 5. S'inspirer des meilleures pratiques UX actuelles pour un rendu très professionnel.
 6. Contrainte absolue : respecter les stats et contenus existants, ne rien casser, tout doit continuer à fonctionner.
 7. Vérification finale que l'ensemble du site fonctionne correctement après refonte.
+9. Gouvernance des agents :
+   - Hors DigiDias/DiGiPro, DiGiPro Front code le front (UX, responsive, accessibilité, interface) et DiGiPro Back code le back (données, logique, API, serveur, tests, CI et build).
+   - Revue croisée : DiGiPro Back relit les PR de DiGiPro Front, et DiGiPro Front relit celles de DiGiPro Back. Personne ne relit son propre code.
+   - Sammy valide et fusionne chaque PR ; aucun agent ne fusionne.
+   - Un commit par sujet en Conventional Commits, une PR par lot, ouverte en brouillon.
+   - Sur DigiDias/DiGiPro, Claude Code reste le seul codeur ; DiGiPro Front et DiGiPro Back ne font que superviser.
 
 ## Skills
 
