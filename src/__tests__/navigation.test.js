@@ -86,6 +86,33 @@ describe("menu « Applications métier » de la barre de navigation", () => {
     }
   });
 
+  test.each(["Escape", "Esc"])(
+    "la touche %s depuis un lien referme le menu et rend le focus au bouton, sans erreur",
+    async (touche) => {
+      // « Esc » est l'ancienne valeur de event.key pour la touche Échap.
+      const erreurs = [];
+      const noterErreur = (event) => erreurs.push(event.error || event.message);
+      window.addEventListener("error", noterErreur);
+      try {
+        afficher("/");
+        const bouton = screen.getByRole("button", {
+          name: "Applications métier",
+        });
+        await userEvent.click(bouton);
+        const lien = within(screen.getByRole("navigation")).getByRole("link", {
+          name: "Gestion de SCI",
+        });
+        lien.focus();
+        fireEvent.keyDown(lien, { key: touche });
+        expect(bouton).toHaveAttribute("aria-expanded", "false");
+        expect(bouton).toHaveFocus();
+        expect(erreurs).toEqual([]);
+      } finally {
+        window.removeEventListener("error", noterErreur);
+      }
+    }
+  );
+
   test("les flèches dans le menu ne déclenchent pas le menu Bootstrap", async () => {
     const erreurs = [];
     const noterErreur = (event) => erreurs.push(event.error || event.message);

@@ -28,8 +28,9 @@ const MenuApplicationsMetier = ({ onNavigate }) => {
         setOuvert(false);
       }
     };
+    // « Esc » est l'ancienne valeur de event.key (IE, anciens Edge) pour Échap.
     const fermerAvecEchap = (event) => {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" || event.key === "Esc") {
         setOuvert(false);
         if (boutonRef.current) {
           boutonRef.current.focus();
@@ -48,7 +49,7 @@ const MenuApplicationsMetier = ({ onNavigate }) => {
       if (!dansLeMenu) {
         return;
       }
-      if (event.key === "Escape") {
+      if (event.key === "Escape" || event.key === "Esc") {
         event.stopPropagation();
         fermerAvecEchap(event);
       } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
