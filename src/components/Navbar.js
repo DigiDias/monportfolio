@@ -1,7 +1,96 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { Collapse } from "../bootstrap";
+import {
+  applicationsMetier,
+  titreApplicationsMetier,
+} from "./applicationsMetier";
 import "../styles/navbar-footer.scss";
+
+// Menu déroulant « Applications métier » (motif « disclosure » du WAI-ARIA) :
+// - un vrai bouton, activable au clavier (Entrée, Espace) ;
+// - aria-expanded annonce l'état aux lecteurs d'écran ;
+// - Échap referme le menu et rend le focus au bouton ;
+// - sortir du menu au clavier (Tab) ou cliquer à côté le referme.
+// Les liens ne sont dans le DOM que lorsque le menu est ouvert.
+const MenuApplicationsMetier = ({ onNavigate }) => {
+  const [ouvert, setOuvert] = useState(false);
+  const conteneurRef = useRef(null);
+  const boutonRef = useRef(null);
+  const idMenu = useId();
+
+  useEffect(() => {
+    if (!ouvert) {
+      return undefined;
+    }
+    const fermerSiClicExterieur = (event) => {
+      if (conteneurRef.current && !conteneurRef.current.contains(event.target)) {
+        setOuvert(false);
+      }
+    };
+    const fermerAvecEchap = (event) => {
+      if (event.key === "Escape") {
+        setOuvert(false);
+        if (boutonRef.current) {
+          boutonRef.current.focus();
+        }
+      }
+    };
+    document.addEventListener("mousedown", fermerSiClicExterieur);
+    document.addEventListener("keydown", fermerAvecEchap);
+    return () => {
+      document.removeEventListener("mousedown", fermerSiClicExterieur);
+      document.removeEventListener("keydown", fermerAvecEchap);
+    };
+  }, [ouvert]);
+
+  // Referme le menu quand le focus clavier sort du bloc.
+  const fermerSiFocusExterieur = (event) => {
+    if (
+      conteneurRef.current &&
+      !conteneurRef.current.contains(event.relatedTarget)
+    ) {
+      setOuvert(false);
+    }
+  };
+
+  const suivreLien = () => {
+    setOuvert(false);
+    onNavigate();
+  };
+
+  return (
+    <div
+      className="nav-item dropdown"
+      ref={conteneurRef}
+      onBlur={fermerSiFocusExterieur}
+    >
+      <button
+        type="button"
+        className="nav-link dropdown-toggle"
+        ref={boutonRef}
+        aria-expanded={ouvert}
+        aria-controls={idMenu}
+        onClick={() => setOuvert(!ouvert)}
+      >
+        {titreApplicationsMetier}
+      </button>
+      <div id={idMenu} className={`dropdown-menu${ouvert ? " show" : ""}`}>
+        {ouvert &&
+          applicationsMetier.map(({ libelle, to }) => (
+            <NavLink
+              key={to}
+              className="dropdown-item"
+              to={to}
+              onClick={suivreLien}
+            >
+              {libelle}
+            </NavLink>
+          ))}
+      </div>
+    </div>
+  );
+};
 
 const Navbar = ({ prenom, nom }) => {
   const menuRef = useRef(null);
@@ -75,6 +164,8 @@ const Navbar = ({ prenom, nom }) => {
             <NavLink className="nav-link" to="/portfolio" onClick={closeMenu}>
               Portfolio
             </NavLink>
+
+            <MenuApplicationsMetier onNavigate={closeMenu} />
 
             <NavLink
               to="/contact"

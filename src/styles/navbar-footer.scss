@@ -14,6 +14,17 @@
   border-bottom: 2px solid white; /* Ajoute un soulignement */
 }
 
+/* Menu « Applications métier » : le bouton reprend la casse des autres liens
+   (le reboot Bootstrap force text-transform: none sur les boutons), tandis que
+   les libellés des liens gardent leur casse d'origine. */
+.navbar-nav .dropdown-toggle {
+  text-transform: inherit;
+}
+
+.navbar-nav .dropdown-menu {
+  text-transform: none;
+}
+
 .icones {
   display: flex;
   gap: 10px;
