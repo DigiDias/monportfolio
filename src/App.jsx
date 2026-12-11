@@ -1,5 +1,6 @@
-import "./styles/navbar-footer.scss";
+// Ordre des feuilles : Bootstrap (thème) d'abord, puis nos styles qui le complètent.
 import "./bootstrap";
+import "./styles/navbar-footer.scss";
 import "./App.css";
 import ScrollToTop from "./components/ScollTopTop.jsx";
 

@@ -1,5 +1,9 @@
 import { Link } from "react-router-dom";
 import { reseaux } from "../data/identite";
+import {
+  applicationsMetier,
+  titreApplicationsMetier,
+} from "./applicationsMetier";
 
 const Footer = ({
   nom,
@@ -62,6 +66,17 @@ const Footer = ({
           <p className="footer-title text-nowrap ">
             Mes dernieres réalisations
           </p>
+          {/* Groupe « Applications métier » placé avant le championnat, le CV et la maquette. */}
+          <div role="group" aria-labelledby="pied-applications-metier" className="mb-2">
+            <p id="pied-applications-metier" className="mb-1 fw-semibold">
+              {titreApplicationsMetier}
+            </p>
+            {applicationsMetier.map(({ libelle, to }) => (
+              <Link key={to} className="nav-link text-primary " to={to}>
+                {libelle}
+              </Link>
+            ))}
+          </div>
           <Link
             className="nav-link text-primary "
             to="https://ravatefoot.onrender.com/"
@@ -69,21 +84,12 @@ const Footer = ({
           >
             Championnat de Football
           </Link>
-          <Link className="nav-link text-primary " to="/SAV">
-            Service aprés-vente
-          </Link>
           <Link
             className="nav-link text-primary "
             to={site}
             target="_blank"
           >
             Curriculum Vitae
-          </Link>
-          <Link className="nav-link text-primary " to="/powerbi">
-            Tableaux de Bord Power BI Intégrés
-          </Link>
-          <Link className="nav-link text-primary " to="/holding">
-            Gestion de SCI
           </Link>
           <Link
             className="nav-link text-primary "
@@ -94,13 +100,6 @@ const Footer = ({
           </Link>
           <Link className="nav-link text-primary " to="/foot">
             API vers le classement de la ligue 1
-          </Link>
-          <Link className="nav-link text-primary " to="/tva">
-            Calculateur de TVA
-          </Link>
-
-          <Link className="nav-link text-primary " to="/adresses">
-            Calculateur de distances
           </Link>
         </section>
       </section>
