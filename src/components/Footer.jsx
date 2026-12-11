@@ -1,6 +1,5 @@
-import React from "react";
-
 import { Link } from "react-router-dom";
+import { reseaux } from "../data/identite";
 
 const Footer = ({
   nom,
@@ -108,19 +107,19 @@ const Footer = ({
 
       <div className="icones d-flex align-items-center gap-3 ">
         <a
-          href="https://github.com/DigiDias"
+          href={reseaux.github}
           target="_blank"
           rel="noopener noreferrer nofollow"
         >
-          <i class="bi bi-github"></i>
+          <i className="bi bi-github"></i>
         </a>
 
         <a
-          href="https://www.linkedin.com/in/sammy-gouljiar-a9057b2b7"
+          href={reseaux.linkedin}
           target="_blank"
           rel="noopener noreferrer nofollow"
         >
-          <i class="bi bi-linkedin"></i>
+          <i className="bi bi-linkedin"></i>
         </a>
       </div>
 

@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import Infocontact from "../components/infocontact";
+import { preparerMessage } from "../logic/contact";
 
 const Contact = ({
   nom,
@@ -23,25 +24,23 @@ const Contact = ({
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const tel = telephone.replace(/\D/g, "");
 
-  const prenomMaj = prenomF.charAt(0).toUpperCase() + prenomF.slice(1).toLowerCase();
-  const nomMaj = nomF.charAt(0).toUpperCase() + nomF.slice(1).toLowerCase();
-
-    const data = {
-      nom: nomMaj,
-      prenom: prenomMaj,
+    const prepare = preparerMessage({
+      nomF,
+      prenomF,
       email,
-      telephone: tel,
+      telephone,
       sujet,
       message,
-    };
+    });
 
-    if (tel.length !== 10) {
-      setMessageStatus("Le numéro de téléphone doit comporter 10 chiffres.");
+    if (prepare.erreur) {
+      setMessageStatus(prepare.erreur);
       setIsError(true);
       return;
     }
+
+    const data = prepare.data;
 
     try {
       const response = await fetch("/api/mail/send", {

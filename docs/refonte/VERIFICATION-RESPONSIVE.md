@@ -40,3 +40,14 @@ Build de production servi en local, Chrome headless, facteur d'échelle 1. Neuf 
 Le débordement redouté avec `min-width: 300px` n'est pas flagrant sur ces cadrages, parce que les colonnes passent l'une sous l'autre à 375 px. La règle CSS reste en place et le test Jest la fige. Le menu à 768 px est le point responsive le plus net : la tablette est encore traitée comme un mobile.
 
 Le dossier `build/` régénéré pour ces captures n'est pas commité. La version suivie sur `main` est restaurée.
+
+## Comparaison après le lot 2
+
+Nouvelles captures `lot2-*.png`, mêmes largeurs et même hauteur (1600 px), comparées pixel à pixel aux neuf captures du lot 1.
+
+| Capture | Résultat |
+| --- | --- |
+| Accueil 375, contact 375 / 768 / 1440, portfolio 375 / 768 / 1440 | Identiques |
+| Accueil 768 et 1440 | Même mise en page. Seul écart mesuré : une frange d'environ 15 × 9 px tout en bas du cadre (bord de la photo), moins de 90 pixels dont l'écart de couleur dépasse 5 niveaux. Aucun déplacement de texte, de menu ou de colonne. |
+
+Les écarts d'un ou deux niveaux ailleurs sur l'accueil 1440 px restent sous le seuil visible d'une différence de mise en page. Le lot 2 ne change pas l'écran.
