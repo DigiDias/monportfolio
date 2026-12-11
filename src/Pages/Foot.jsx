@@ -60,8 +60,6 @@ useEffect(() => {
         </thead>
 <tbody>
   {data?.map((d, index) => {
-    console.log("Couleur :", d.color);
-
     return (
       <tr
         key={index}
@@ -89,7 +87,7 @@ useEffect(() => {
  <div className="d-flex flex-column " style={{flex: 1}}>
     <p className="bg-primary news mb-3">Actualités</p>
 
-    <iframe src="https://www.maxifoot.fr/" className="w-100" style={{ height: "600px" }} ></iframe>
+    <iframe src="https://www.maxifoot.fr/" title="Actualités football Maxifoot" className="w-100" style={{ height: "600px" }} ></iframe>
 
     </div>
     </div>

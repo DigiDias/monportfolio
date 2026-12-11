@@ -23,7 +23,7 @@ const Portfolio = ({...userData}) => {
             <img
               src="./img/foot.jpg"
               className="card-img-top"
-              alt="image foot"
+              alt="foot"
               height="200"
             ></img>
             <div class="card text-center d-flex flex-column h-100 ">
@@ -31,7 +31,7 @@ const Portfolio = ({...userData}) => {
                 <h5 class="card-title">Championnat de Foot</h5>
                 <p s="card-text">Site de gestion d'un championnat interne de foot</p>
                 <a href="https://ravatefoot.onrender.com/" class="btn btn-primary align-self-center "
-                target="_blank">
+                target="_blank" rel="noreferrer">
                   Voir le site
                 </a>
               </div>
@@ -48,7 +48,7 @@ const Portfolio = ({...userData}) => {
             <img
               src="./img/sav.jpg"
               className="card-img-top"
-              alt="photo service après vente"
+              alt="service après vente"
               height="200"
             ></img>
             <div class="card text-center d-flex flex-column h-100 ">
@@ -79,7 +79,7 @@ const Portfolio = ({...userData}) => {
               <div class="card-body d-flex flex-column justify-content-between">
                 <h5 class="card-title">Curriculum vitae</h5>
                 <p s="card-text">Digitalisation de mon CV</p>
-                <a href={userData.site} class="btn btn-primary align-self-center " target="_blank">
+                <a href={userData.site} class="btn btn-primary align-self-center " target="_blank" rel="noreferrer">
                   Voir le site
                 </a>
               </div>
@@ -96,7 +96,7 @@ const Portfolio = ({...userData}) => {
             <img
               src="./img/PowerBi.jpg"
               className="card-img-top"
-              alt="image Power BI"
+              alt="Power BI"
                     height="200"
             ></img>
             <div class="card text-center d-flex flex-column h-100 ">
@@ -122,7 +122,7 @@ const Portfolio = ({...userData}) => {
             <img
               src="./img/Loyer.jpg"
               className="card-img-top"
-              alt="image coder"
+              alt="coder"
                     height="200"
             ></img>
             <div class="card text-center d-flex flex-column h-100 ">
@@ -145,14 +145,14 @@ const Portfolio = ({...userData}) => {
             <img
               src="./img/screens.jpg"
               className="card-img-top"
-              alt="image screens"
+              alt="screens"
                     height="200"
             ></img>
             <div class="card text-center d-flex flex-column h-100 ">
               <div class="card-body d-flex flex-column justify-content-between">
                 <h5 class="card-title">Maquette d'un site Web</h5>
                 <p s="card-text">Création du prototype d'un site réalisé dans le cadre d'un devoir du CFE</p>
-                <a target="_blank" href="https://www.figma.com/design/av8Vhqj53KHlC3Ck8UgFVB/Devoir-4-Figma?node-id=48-12&p=f&t=1mQPdjHJ8UTka2VP-0" class="btn btn-primary align-self-center ">
+                <a target="_blank" rel="noreferrer" href="https://www.figma.com/design/av8Vhqj53KHlC3Ck8UgFVB/Devoir-4-Figma?node-id=48-12&p=f&t=1mQPdjHJ8UTka2VP-0" class="btn btn-primary align-self-center ">
                   Voir le site
                 </a>
               </div>

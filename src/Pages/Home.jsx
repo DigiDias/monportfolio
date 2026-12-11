@@ -52,7 +52,7 @@ const Home = ({...userData}) => {
 
             <img
               src="/img/Photo_SG_LK.jpg"
-              alt="Image de présentation"
+              alt="Présentation"
               className="about-img"
             />
 
@@ -176,20 +176,6 @@ const Home = ({...userData}) => {
                 style={{ width: "50%" }}
               ></div>
             </div>
-
-            {/* <div className="d-flex center">
-              <video
-                autoPlay
-                loop
-                muted
-                playsInline
-                controls
-                style={{ width: "100%" }}
-              >
-                <source src="/videos/IA_Digidias.mp4" type="video/mp4" />
-                Votre navigateur ne supporte pas la vidéo.
-              </video>
-            </div> */}
 
           </article>
         </section>

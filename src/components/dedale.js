@@ -6,20 +6,21 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 const Dedale = ({site}) => {
   const [users, setUsers] = useState(null);
 
-  const getUsers = async () => {
-console.log("site de sam =", site);
-    try {
-      const res = await fetch("https://api.github.com/users/digidias");
-      if (!res.ok)
-        throw new Error("Erreur lors de la récupération des données");
-      const json = await res.json();
-      setUsers(json);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
   useEffect(() => {
+    // Une seule lecture du profil au montage. La fonction reste dans l'effet
+    // pour ne pas relancer la requête à chaque rendu.
+    const getUsers = async () => {
+      try {
+        const res = await fetch("https://api.github.com/users/digidias");
+        if (!res.ok)
+          throw new Error("Erreur lors de la récupération des données");
+        const json = await res.json();
+        setUsers(json);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
     getUsers();
   }, []);
 
@@ -57,7 +58,7 @@ console.log("site de sam =", site);
                        <li className="border-bottom border-secondary pb-2">
                 <i className="bi bi-file-earmark-person cv-icon"></i>{" "}
   <a
-    href={site} target="_blank"
+    href={site} target="_blank" rel="noreferrer"
     style={{ textDecoration: "none", color: "inherit" }}
   >
     Voir mon CV

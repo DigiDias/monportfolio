@@ -18,7 +18,6 @@ import PowerBi from "./Pages/PowerBI.jsx";
 import Holding from "./Pages/Holding.jsx";
 import Foot from "./Pages/Foot.jsx";
 import Tva from "./Pages/Tva.jsx";
-import Dedale from "./components/dedale.js"
 import Adresses from "./Pages/adresses.jsx";
 
 
