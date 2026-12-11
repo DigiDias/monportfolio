@@ -136,6 +136,10 @@ Risques : retirer `build/` et `backend/node_modules` du suivi Git est sain mais 
 
 `npm run test:ci` lance Jest une fois. `npm run lint` couvre `src`. Le workflow `.github/workflows/ci.yml` enchaîne lint, tests et build sur les pull requests et sur `main`.
 
+## Règle de commits
+
+Un commit par sujet à partir du lot 3. Types Conventional Commits (`fix:`, `test:`, `docs:`, `refactor:`). Pas de réécriture d'historique.
+
 ## 4. Hors de cette exécution
 
 Le lot 2 n'est pas commencé. Pas de fusion vers `main`, pas de push sur `main`, pas de `--force`.
