@@ -179,11 +179,24 @@ describe("menu « Applications métier » de la barre de navigation", () => {
 });
 
 describe("menu burger de la barre de navigation", () => {
+  // Bootstrap pose aria-expanded="true" dès le début de l'ouverture, mais
+  // ignore hide() tant que l'animation (classe « collapsing ») n'est pas
+  // terminée. On attend donc l'événement « shown.bs.collapse », émis quand la
+  // classe « show » est posée, avant de demander la fermeture. L'écouteur est
+  // posé avant le clic pour ne pas manquer l'événement.
+  const ouvrirBurgerEtAttendreLaFin = async (toggler) => {
+    const ouvertureTerminee = new Promise((resolve) => {
+      document.addEventListener("shown.bs.collapse", resolve, { once: true });
+    });
+    await userEvent.click(toggler);
+    await ouvertureTerminee;
+    expect(toggler).toHaveAttribute("aria-expanded", "true");
+  };
+
   test("suivre un lien de la barre referme le menu burger ouvert", async () => {
     afficher("/");
     const toggler = screen.getByRole("button", { name: "Toggle navigation" });
-    await userEvent.click(toggler);
-    await waitFor(() => expect(toggler).toHaveAttribute("aria-expanded", "true"));
+    await ouvrirBurgerEtAttendreLaFin(toggler);
     await userEvent.click(
       within(screen.getByRole("navigation")).getByRole("link", {
         name: "Services",
@@ -197,8 +210,7 @@ describe("menu burger de la barre de navigation", () => {
   test("un clic hors de la barre referme le menu burger ouvert", async () => {
     afficher("/");
     const toggler = screen.getByRole("button", { name: "Toggle navigation" });
-    await userEvent.click(toggler);
-    await waitFor(() => expect(toggler).toHaveAttribute("aria-expanded", "true"));
+    await ouvrirBurgerEtAttendreLaFin(toggler);
     fireEvent.mouseDown(document.body);
     await waitFor(() =>
       expect(toggler).toHaveAttribute("aria-expanded", "false")
