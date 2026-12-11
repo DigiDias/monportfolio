@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { NavLink } from "react-router-dom";
-import { Collapse } from "bootstrap";
+import { Collapse } from "../bootstrap";
 import "../styles/navbar-footer.scss";
 
 const Navbar = ({ prenom, nom }) => {

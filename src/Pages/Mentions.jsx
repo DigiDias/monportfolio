@@ -1,6 +1,13 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "../App.css";
 import Infocontact from "../components/infocontact";
+import {
+  formation,
+  hebergeur,
+  mentionImages,
+  sectionsMentions,
+  titreMentions,
+} from "../data/mentions";
 
 const Mentions = ({
   nom,
@@ -25,7 +32,7 @@ const Mentions = ({
   return (
     <main style={{ paddingTop: "100px" }}>
       <div className="center">
-        <h2 className="title-h2 fw-semibold">Mentions légales</h2>
+        <h2 className="title-h2 fw-semibold">{titreMentions}</h2>
         <hr />
       </div>
 
@@ -41,7 +48,7 @@ const Mentions = ({
               type="button"
               onClick={() => toggleItem(1)}
             >
-              Editeur du site
+              {sectionsMentions[0].titre}
             </button>
           </h2>
 
@@ -78,7 +85,7 @@ const Mentions = ({
               type="button"
               onClick={() => toggleItem(2)}
             >
-              Hébergeur
+              {sectionsMentions[1].titre}
             </button>
           </h2>
 
@@ -88,18 +95,18 @@ const Mentions = ({
             }`}
           >
             <div className="accordion-body">
-              <strong>OVH</strong>
+              <strong>{hebergeur.nom}</strong>
               <p>
                 <address>
-                  2, rue Kellermann, 59100 Roubaix
+                  {hebergeur.adresse}
                 </address>
               </p>
               <a
-                href="https://www.ovhcloud.com/fr/"
+                href={hebergeur.url}
                 target="_blank"
                 rel="noreferrer"
               >
-                https://www.ovhcloud.com/fr/
+                {hebergeur.url}
               </a>
             </div>
           </div>
@@ -115,7 +122,7 @@ const Mentions = ({
               type="button"
               onClick={() => toggleItem(3)}
             >
-              Crédits
+              {sectionsMentions[2].titre}
             </button>
           </h2>
 
@@ -129,16 +136,16 @@ const Mentions = ({
               <p>
                 Ce site a été réalisé par {prenom} {nom}, étudiant au{" "}
                 <a
-                  href="https://www.centre-europeen-formation.fr/"
+                  href={formation.url}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Centre Européen de la formation
+                  {formation.nom}
                 </a>
               </p>
               <p>
                 <em>
-                  Les images utilisées sur ce site sont libres de droits
+                  {mentionImages}
                 </em>
               </p>
             </div>
