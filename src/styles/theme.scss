@@ -1,0 +1,26 @@
+// Thème Bootstrap du site (lot 3).
+// Les variables Sass DOIVENT être posées AVANT l'import de Bootstrap :
+// c'est la seule façon pour qu'elles agissent sur le CSS généré.
+// Au lot 2, ce fichier n'existait pas et $primary vivait dans navbar-footer.scss,
+// importé avant le CSS précompilé de Bootstrap : il n'avait aucun effet.
+
+// Palette de la refonte (docs/refonte/PLAN.md).
+$body-bg: #f4f7fb; // fond clair de page
+$body-color: #0b1f33; // texte, encre ardoise
+$primary: #1f4e79; // bleu métier : liens, boutons d'action, barres de progression
+
+// Cuivre : réservé aux chiffres (statistiques, pourcentages), jamais à un bouton.
+// Contraste : 3,13:1 sur #f4f7fb, donc uniquement pour du grand texte
+// (24 px, ou 18,66 px en gras) ou des éléments graphiques. Pas pour du texte courant.
+$copper: #c47b3a;
+
+@import "bootstrap/scss/bootstrap";
+
+// Expose le cuivre en variable CSS et en utilitaire, sans l'appliquer d'office.
+:root {
+  --bs-copper: #{$copper};
+}
+
+.text-copper {
+  color: var(--bs-copper) !important;
+}

@@ -189,6 +189,6 @@ li {
   background-color: #bb2d3b;
 }
 
-.btn-primary:hover {
-  background-color: #0b5ed7; /* Bleu Bootstrap assombri */
-}
+/* Le survol de .btn-primary vient désormais du thème (theme.scss) :
+   Bootstrap assombrit lui-même le bleu métier. L'ancienne valeur codée
+   en dur (#0b5ed7) aurait ramené l'ancien bleu au survol. */
