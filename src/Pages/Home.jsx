@@ -38,7 +38,7 @@ const Home = ({ ...userData }) => {
           </h2>
 
           {!showDedale && (
-            <button className="btn btn-danger" onClick={handleClick}>
+            <button className="btn btn-primary" onClick={handleClick}>
               {boutonEnSavoirPlus}
             </button>
           )}
@@ -48,7 +48,7 @@ const Home = ({ ...userData }) => {
               <Dedale {...userData} />
               <button
                 id="btnFermer"
-                className="btn btn-danger align-self-center mt-1 mb-1"
+                className="btn btn-primary align-self-center mt-1 mb-1"
                 onClick={handleClose}
               >
                 {boutonFermer}

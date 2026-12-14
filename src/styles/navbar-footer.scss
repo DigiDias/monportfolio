@@ -1,21 +1,6 @@
-
-
-
-$primary: #007bff;
-$secondary: #6c757d;
-$dark: #080808;
-$light: #f8f9fa;
-
-// Map des couleurs spécifiques
-$theme-colors: (
-  "primary": $primary,
-  "secondary": $secondary,
-  "dark": $dark,
-  "light": $light,
-);
-
-
-
+// Styles de la barre de navigation et du pied de page.
+// Les variables de couleur sont dans theme.scss : ce fichier est chargé
+// après Bootstrap et ne redéfinit plus aucune variable Sass.
 
 .navbar-nav .nav-link.active {
   font-weight: bold;
@@ -27,6 +12,17 @@ $theme-colors: (
   font-weight: bold;
 
   border-bottom: 2px solid white; /* Ajoute un soulignement */
+}
+
+/* Menu « Applications métier » : le bouton reprend la casse des autres liens
+   (le reboot Bootstrap force text-transform: none sur les boutons), tandis que
+   les libellés des liens gardent leur casse d'origine. */
+.navbar-nav .dropdown-toggle {
+  text-transform: inherit;
+}
+
+.navbar-nav .dropdown-menu {
+  text-transform: none;
 }
 
 .icones {
