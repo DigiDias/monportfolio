@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import Infocontact from "../components/infocontact";
+import { preparerMessage } from "../logic/contact";
 
 const Contact = ({
   nom,
@@ -23,28 +24,23 @@ const Contact = ({
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const tel = telephone.replace(/\D/g, "");
 
-  const prenomMaj = prenomF.charAt(0).toUpperCase() + prenomF.slice(1).toLowerCase();
-  const nomMaj = nomF.charAt(0).toUpperCase() + nomF.slice(1).toLowerCase();
-
-    const data = {
-      nom: nomMaj,
-      prenom: prenomMaj,
+    const prepare = preparerMessage({
+      nomF,
+      prenomF,
       email,
-      telephone: tel,
+      telephone,
       sujet,
       message,
-    };
+    });
 
-console.log("Données à envoyer :", data);
- 
-
-    if (tel.length !== 10) {
-      setMessageStatus("Le numéro de téléphone doit comporter 10 chiffres.");
+    if (prepare.erreur) {
+      setMessageStatus(prepare.erreur);
       setIsError(true);
       return;
     }
+
+    const data = prepare.data;
 
     try {
       const response = await fetch("/api/mail/send", {
@@ -55,8 +51,7 @@ console.log("Données à envoyer :", data);
         body: JSON.stringify(data),
       });
 
-      const result = await response.json();
-      console.log("Réponse serveur :", result);
+      await response.json();
       setMessageStatus("Message envoyé avec succès !");
       setTimeout(()=>{
         setMessageStatus("");
@@ -174,9 +169,10 @@ console.log("Données à envoyer :", data);
           />
           <iframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2706.335771325818!2d55.500041073706626!3d-21.26411098123294!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x21787551e03dcbdb%3A0x589065505de775d8!2s200%20Rue%20Emmanuel%20Burel%2C%20Le%20Tampon%2097430%2C%20La%20R%C3%A9union!5e1!3m2!1sfr!2sfr!4v1768206811839!5m2!1sfr!2sfr"
-            allowfullscreen=""
+            title="Carte : 200 rue Emmanuel Burel, Le Tampon"
+            allowFullScreen
             loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
+            referrerPolicy="no-referrer-when-downgrade"
           ></iframe>
         </article>
       </section>

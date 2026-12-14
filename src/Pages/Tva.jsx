@@ -1,6 +1,7 @@
-import { type } from "@testing-library/user-event/dist/type";
 import { useState } from "react";
 import "../App.css";
+import { tauxTva } from "../data/tva";
+import { calculerTva } from "../logic/tva";
 
 const Tva = () => {
   const [taux, setTaux] = useState("");
@@ -10,30 +11,11 @@ const Tva = () => {
 
 
 
-// Nettoyage + conversion
-const montantHTNumber = Number(montantHT.replace(",", ".").replace("€", ""));
-const tauxNumber = Number(taux);
-const txMargeNumber = Number(txMarge.replace(",", ".").replace("%", ""));
-
-// Calcul TTC
-const montantTTC =
-  tauxNumber && montantHTNumber
-    ? montantHTNumber * (1 + tauxNumber / 100)
-    : 0;
-
-
-
-    // Coefficient
-const coefficient =
-  txMargeNumber && tauxNumber
-    ? (1 + tauxNumber / 100) / (1 - txMargeNumber / 100)
-    : "";
-
-
-// Autres calculs
-const ttc = coefficient ? (100 * coefficient).toFixed(2) : "";
-const HT = coefficient ? (ttc / (1 + tauxNumber / 100)).toFixed(2) : "";
-const marge = HT ? (HT - 100).toFixed(2) : "";
+const { montantTTC, coefficient, ttc, HT, marge } = calculerTva({
+  taux,
+  montantHT,
+  txMarge,
+});
 
   function handleTauxChange(event) {
     setTaux(event.target.value);
@@ -118,10 +100,11 @@ const marge = HT ? (HT - 100).toFixed(2) : "";
             onChange={handleTauxChange}
           >
             <option>TVA</option>
-            <option value="20">20%</option>
-            <option value="8.5">8.5%</option>
-            <option value="5.5">5.5%</option>
-            <option value="2.1">2.1%</option>
+            {tauxTva.map((tauxPropose) => (
+              <option key={tauxPropose.valeur} value={tauxPropose.valeur}>
+                {tauxPropose.libelle}
+              </option>
+            ))}
           </select>
           </div>
 

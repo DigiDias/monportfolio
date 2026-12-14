@@ -1,25 +1,25 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import "../App.css";
-import "bootstrap/dist/css/bootstrap.min.css";
-import "bootstrap-icons/font/bootstrap-icons.css";
+import { profilGithub } from "../data/identite";
 
 const Dedale = ({site}) => {
   const [users, setUsers] = useState(null);
 
-  const getUsers = async () => {
-console.log("site de sam =", site);
-    try {
-      const res = await fetch("https://api.github.com/users/digidias");
-      if (!res.ok)
-        throw new Error("Erreur lors de la récupération des données");
-      const json = await res.json();
-      setUsers(json);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
   useEffect(() => {
+    // Une seule lecture du profil au montage. La fonction reste dans l'effet
+    // pour ne pas relancer la requête à chaque rendu.
+    const getUsers = async () => {
+      try {
+        const res = await fetch(profilGithub);
+        if (!res.ok)
+          throw new Error("Erreur lors de la récupération des données");
+        const json = await res.json();
+        setUsers(json);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
     getUsers();
   }, []);
 
@@ -38,26 +38,26 @@ console.log("site de sam =", site);
           <div className="popup-me d-flex flex-column">
             <ul className="d-flex flex-column">
               <li className="border-bottom border-secondary pb-2">
-                <i class="bi bi-person"></i> <span>{users.name}</span>
+                <i className="bi bi-person"></i> <span>{users.name}</span>
               </li>
 
               <li className="border-bottom border-secondary pb-2">
-                <i class="bi bi-card-text"></i> {users.bio}
+                <i className="bi bi-card-text"></i> {users.bio}
               </li>
               <li className="border-bottom border-secondary pb-2">
-                <i class="bi bi-box"></i> Repositories : {users.public_repos}
+                <i className="bi bi-box"></i> Repositories : {users.public_repos}
               </li>
               <li className="border-bottom border-secondary pb-2">
-                <i class="bi bi-people"></i> Followers : {users.followers}
+                <i className="bi bi-people"></i> Followers : {users.followers}
               </li>
             <li className="border-bottom border-secondary pb-2">
-                <i class="bi bi-people"></i> Following : {users.following}
+                <i className="bi bi-people"></i> Following : {users.following}
               </li>
 
                        <li className="border-bottom border-secondary pb-2">
                 <i className="bi bi-file-earmark-person cv-icon"></i>{" "}
   <a
-    href={site} target="_blank"
+    href={site} target="_blank" rel="noreferrer"
     style={{ textDecoration: "none", color: "inherit" }}
   >
     Voir mon CV

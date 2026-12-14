@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { distanceKm } from "../logic/distance";
 
 const Adresses = () => {
 
@@ -140,13 +141,6 @@ const Adresses = () => {
         setSuggestionsArrivee([]);
     };
 
-    const degToRad = (deg) => {
-
-        return deg * (
-            Math.PI / 180
-        );
-    };
-
     const calculDistance = () => {
 
         if (
@@ -161,57 +155,8 @@ const Adresses = () => {
             return;
         }
 
-        const [
-            lon1,
-            lat1
-        ] = coordDepart;
-
-        const [
-            lon2,
-            lat2
-        ] = coordArrivee;
-
-        const R = 6371;
-
-        const dLat =
-            degToRad(
-                lat2 - lat1
-            );
-
-        const dLon =
-            degToRad(
-                lon2 - lon1
-            );
-
-        const a =
-            Math.sin(
-                dLat / 2
-            ) *
-            Math.sin(
-                dLat / 2
-            ) +
-            Math.cos(
-                degToRad(lat1)
-            ) *
-            Math.cos(
-                degToRad(lat2)
-            ) *
-            Math.sin(
-                dLon / 2
-            ) *
-            Math.sin(
-                dLon / 2
-            );
-
-        const c =
-            2 *
-            Math.atan2(
-                Math.sqrt(a),
-                Math.sqrt(1 - a)
-            );
-
         setDistance(
-            (R * c).toFixed(2)
+            distanceKm(coordDepart, coordArrivee)
         );
     };
 
